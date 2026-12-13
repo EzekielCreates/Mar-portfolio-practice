@@ -258,6 +258,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Desktop Navigation -->
       <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="all-work-gallery.html" target="_blank" rel="noopener" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">All Works</a>
         <a href="character-prop-gallery.html" target="_blank" rel="noopener" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">Character + Prop</a>
         <a href="design-ui-gallery.html" target="_blank" rel="noopener" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">Design + UI</a>
         <a href="illustration-gallery.html" target="_blank" rel="noopener" class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">Illustration</a>
@@ -283,6 +284,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Mobile Drawer -->
     <div id="mobile-menu" aria-hidden="true" class="lg:hidden border-t border-dark-outline-variant/40 bg-dark-surface-container-low px-gutter-lg py-gutter-lg">
       <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md">
+      <a href="all-work-gallery.html" target="_blank" rel="noopener" class="font-body text-body-md text-dark-on-surface py-1" data-design-text-token="body-md">All Works</a>
       <a href="character-prop-gallery.html" target="_blank" rel="noopener" class="font-body text-body-md text-dark-on-surface py-1" data-design-text-token="body-md">Character + Prop</a>
       <a href="design-ui-gallery.html" target="_blank" rel="noopener" class="font-body text-body-md text-dark-on-surface py-1" data-design-text-token="body-md">Design + UI</a>
       <a href="illustration-gallery.html" target="_blank" rel="noopener" class="font-body text-body-md text-dark-on-surface py-1" data-design-text-token="body-md">Illustration</a>
@@ -425,87 +427,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Filter Tabs -->
         <div role="tablist" aria-label="Portfolio Disciplines" class="flex flex-wrap items-center gap-gutter-sm">
-          <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab px-gutter-md py-2 rounded-sm border border-dark-primary bg-dark-primary-container/40 text-dark-on-primary-container font-body text-label-lg transition-colors duration-state-change">
+          <button id="portfolio-tab-all" type="button" role="tab" aria-controls="portfolio-grid" aria-selected="true" data-filter="all" class="filter-tab px-gutter-md py-2 rounded-sm border border-dark-primary bg-dark-primary-container/40 text-dark-on-primary-container font-body text-label-lg transition-colors duration-state-change">
             <span data-design-text-token="label-lg">All Works</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-filter="character" class="filter-tab px-gutter-md py-2 rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-outline font-body text-label-lg transition-colors duration-state-change">
+          <button id="portfolio-tab-character" type="button" role="tab" aria-controls="portfolio-grid" aria-selected="false" data-filter="character" class="filter-tab px-gutter-md py-2 rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-outline font-body text-label-lg transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Character + Prop</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-filter="ui" class="filter-tab px-gutter-md py-2 rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-outline font-body text-label-lg transition-colors duration-state-change">
+          <button id="design-ui" type="button" role="tab" aria-controls="portfolio-grid" aria-selected="false" data-filter="ui" class="filter-tab px-gutter-md py-2 rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-outline font-body text-label-lg transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Design + UI</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-filter="illustration" class="filter-tab px-gutter-md py-2 rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-outline font-body text-label-lg transition-colors duration-state-change">
+          <button id="illustration" type="button" role="tab" aria-controls="portfolio-grid" aria-selected="false" data-filter="illustration" class="filter-tab px-gutter-md py-2 rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-outline font-body text-label-lg transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Illustration</span>
           </button>
         </div>
       </div>
 
-      <!-- Asymmetrical Gallery Grid (All Art Picture Slots Left Empty) -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
-        <!-- Card 1: Wide Feature (Character + Prop) -->
-        <!-- COMPONENT: card-elevated -->
-        <article data-category="character" data-component-id="card-elevated-wide" data-component-type="card" data-component-variant="elevated" class="portfolio-item md:col-span-7 flex flex-col rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container overflow-hidden transition-colors duration-state-change hover:border-dark-primary/70">
-          <!-- Empty Art Picture Slot -->
-          <div class="aspect-[16/10] w-full bg-dark-surface-container-highest slot-crosshair border-b border-dark-outline-variant/40 flex flex-col items-center justify-center p-gutter-lg">
-            <span class="font-label text-label-md text-dark-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Art Slot 01 — Character + Prop</span>
-            <span class="font-label text-label-sm text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="label-sm">1600 × 1000 px</span>
-          </div>
-          <header class="p-gutter-lg pb-gutter-sm flex flex-wrap items-baseline justify-between gap-gutter-sm">
-            <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Lantern Bearer — Protagonist &amp; Relic Kit</h3>
-            <span class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">2026 • Visual Dev</span>
-          </header>
-          <div class="px-gutter-lg pb-gutter-lg">
-            <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">Full production turnaround, silhouette language, and modular prop callouts designed for an atmospheric narrative RPG.</p>
-          </div>
-        </article>
-
-        <!-- Card 2: Vertical Feature (Illustration) -->
-        <article id="illustration" data-category="illustration" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="portfolio-item md:col-span-5 flex flex-col rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container overflow-hidden transition-colors duration-state-change hover:border-dark-secondary/70">
-          <!-- Empty Art Picture Slot -->
-          <div class="aspect-[4/3] md:aspect-auto md:flex-1 w-full bg-dark-surface-container-highest slot-crosshair border-b border-dark-outline-variant/40 flex flex-col items-center justify-center p-gutter-lg">
-            <span class="font-label text-label-md text-dark-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Art Slot 02 — Illustration</span>
-            <span class="font-label text-label-sm text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="label-sm">Editorial Key Art</span>
-          </div>
-          <header class="p-gutter-lg pb-gutter-sm flex flex-wrap items-baseline justify-between gap-gutter-sm">
-            <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Table for Four — Diaspora Series</h3>
-            <span class="font-label text-label-md text-dark-secondary" data-design-text-token="label-md">2026 • Editorial</span>
-          </header>
-          <div class="px-gutter-lg pb-gutter-lg">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Warm, character-driven storytelling celebrating queer Asian Canadian community and shared meals.</p>
-          </div>
-        </article>
-
-        <!-- Card 3: Design + UI -->
-        <article id="design-ui" data-category="ui" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="portfolio-item md:col-span-5 flex flex-col rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container overflow-hidden transition-colors duration-state-change hover:border-tertiary-70/70">
-          <!-- Empty Art Picture Slot -->
-          <div class="aspect-[16/10] w-full bg-dark-surface-container-highest slot-crosshair border-b border-dark-outline-variant/40 flex flex-col items-center justify-center p-gutter-lg">
-            <span class="font-label text-label-md text-dark-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Art Slot 03 — Design + UI</span>
-            <span class="font-label text-label-sm text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="label-sm">Interface &amp; Iconography</span>
-          </div>
-          <header class="p-gutter-lg pb-gutter-sm flex flex-wrap items-baseline justify-between gap-gutter-sm">
-            <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Tidebound — Game HUD &amp; Codex</h3>
-            <span class="font-label text-label-md text-tertiary-70" data-design-text-token="label-md">2026 • Game UI</span>
-          </header>
-          <div class="px-gutter-lg pb-gutter-lg">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Diegetic inventory menus, custom status glyphs, and high-contrast dialogue frames.</p>
-          </div>
-        </article>
-
-        <!-- Card 4: Sheridan Thesis (Illustration + Character) -->
-        <article data-category="character" data-component-id="card-elevated-wide" data-component-type="card" data-component-variant="elevated" class="portfolio-item md:col-span-7 flex flex-col rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container overflow-hidden transition-colors duration-state-change hover:border-dark-primary/70">
-          <!-- Empty Art Picture Slot -->
-          <div class="aspect-[16/10] w-full bg-dark-surface-container-highest slot-crosshair border-b border-dark-outline-variant/40 flex flex-col items-center justify-center p-gutter-lg">
-            <span class="font-label text-label-md text-dark-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Art Slot 04 — Honours Thesis</span>
-            <span class="font-label text-label-sm text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="label-sm">1600 × 1000 px</span>
-          </div>
-          <header class="p-gutter-lg pb-gutter-sm flex flex-wrap items-baseline justify-between gap-gutter-sm">
-            <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Night Market Cartography — Prop &amp; Environment</h3>
-            <span class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">2026 • Sheridan Thesis</span>
-          </header>
-          <div class="px-gutter-lg pb-gutter-lg">
-            <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">Fourth-year capstone exploring architectural storytelling, street-food stalls, and atmospheric lighting studies.</p>
-          </div>
-        </article>
+      <div id="portfolio-grid" role="tabpanel" aria-labelledby="portfolio-tab-all" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch"></div>
+      <div class="mt-gutter-lg flex flex-wrap items-center justify-center gap-gutter-md">
+        <button id="portfolio-expand" type="button" hidden class="filter-tab px-gutter-md py-2 rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-outline font-body text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">Expand</button>
+        <a id="portfolio-all-works-link" href="all-work-gallery.html" hidden class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-sm border border-dark-primary/60 bg-dark-surface-container text-dark-primary font-body text-label-lg transition-colors duration-state-change hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">View all works</a>
       </div>
     </section>
 
@@ -766,6 +706,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </footer>
 
+  <script src="portfolio-data.js"></script>
+  <script src="portfolio-work.js"></script>
   <script>
     (function () {
       var menuBtn = document.getElementById('mobile-menu-btn');
@@ -778,29 +720,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           mobileMenu.classList.toggle('is-open', !isOpen);
         });
       }
-
-      var tabs = document.querySelectorAll('.filter-tab');
-      var items = document.querySelectorAll('.portfolio-item');
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          var filter = tab.getAttribute('data-filter');
-          tabs.forEach(function (t) {
-            var active = t === tab;
-            t.setAttribute('aria-selected', active ? 'true' : 'false');
-            t.className = active
-              ? 'filter-tab px-gutter-md py-2 rounded-sm border border-dark-primary bg-dark-primary-container/40 text-dark-on-primary-container font-body text-label-lg transition-colors duration-state-change'
-              : 'filter-tab px-gutter-md py-2 rounded-sm border border-dark-outline-variant/60 bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-outline font-body text-label-lg transition-colors duration-state-change';
-          });
-          items.forEach(function (item) {
-            var cat = item.getAttribute('data-category');
-            if (filter === 'all' || cat === filter) {
-              item.removeAttribute('hidden');
-            } else {
-              item.setAttribute('hidden', '');
-            }
-          });
-        });
-      });
 
       var form = document.getElementById('inquiry-form');
       var feedback = document.getElementById('form-feedback');

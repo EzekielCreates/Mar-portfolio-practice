@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090F15">
+  <title>All Works — Mar Abdullah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="portfolio-gallery.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="index.html#top" aria-label="Mar Abdullah home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">MAR ABDULLAH</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="all-work-gallery.html" aria-current="page">All Works</a>
+        <a href="character-prop-gallery.html">Character + Prop</a>
+        <a href="design-ui-gallery.html">Design + UI</a>
+        <a href="illustration-gallery.html">Illustration</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-order-link" href="mailto:mar.abdullah.on@gmail.com?subject=Commission%20Inquiry">Order a Commission</a>
+        <a class="header-contact-link" href="mailto:mar.abdullah.on@gmail.com">Get in Touch!</a>
+      </div>
+      <button id="mobile-menu-button" class="mobile-menu-button" type="button" aria-label="Toggle navigation menu" aria-controls="mobile-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="all-work-gallery.html" aria-current="page">All Works</a>
+        <a href="character-prop-gallery.html">Character + Prop</a>
+        <a href="design-ui-gallery.html">Design + UI</a>
+        <a href="illustration-gallery.html">Illustration</a>
+        <div class="mobile-nav-actions">
+          <a href="mailto:mar.abdullah.on@gmail.com?subject=Commission%20Inquiry">Order a Commission</a>
+          <a href="mailto:mar.abdullah.on@gmail.com">Get in Touch!</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="all-work-gallery" aria-label="All portfolio artwork"></main>
+  <div id="photo-viewer" class="photo-viewer" role="dialog" aria-modal="true" aria-label="All portfolio photos" aria-hidden="true" hidden>
+    <button id="viewer-close" class="viewer-control viewer-close" type="button" aria-label="Close fullscreen photo">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+    </button>
+    <button id="viewer-prev" class="viewer-control viewer-prev" type="button" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+    <div class="viewer-stage"><img id="viewer-image" class="viewer-image" alt=""></div>
+    <button id="viewer-next" class="viewer-control viewer-next" type="button" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+    <div id="viewer-count" class="viewer-count" aria-live="polite"></div>
+  </div>
+  <script src="portfolio-data.js"></script>
+  <script src="portfolio-work.js"></script>
+  <script src="portfolio-gallery.js"></script>
+</body>
+</html>
